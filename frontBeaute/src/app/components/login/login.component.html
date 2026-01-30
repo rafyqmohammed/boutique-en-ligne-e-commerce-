@@ -1,0 +1,135 @@
+<div class="login-container">
+  <div class="login-card">
+    <!-- Logo -->
+    <div class="logo-section">
+      <div class="logo">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="24" cy="24" r="22" fill="url(#gradient)" />
+          <path d="M24 12C17.4 12 12 17.4 12 24C12 30.6 17.4 36 24 36C30.6 36 36 30.6 36 24C36 17.4 30.6 12 24 12ZM24 19.2C26.64 19.2 28.8 21.36 28.8 24C28.8 26.64 26.64 28.8 24 28.8C21.36 28.8 19.2 26.64 19.2 24C19.2 21.36 21.36 19.2 24 19.2Z" fill="white"/>
+          <defs>
+            <linearGradient id="gradient" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#667eea"/>
+              <stop offset="1" stop-color="#764ba2"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <h1>Connexion à votre compte</h1>
+      <p class="subtitle">Bienvenue ! Connectez-vous pour continuer</p>
+    </div>
+
+    <!-- Formulaire de connexion -->
+    <form (ngSubmit)="onSubmit()" class="login-form">
+      <!-- Champ Email -->
+      <div class="form-group">
+        <label for="email">Adresse email</label>
+        <div class="input-wrapper" [class.error]="emailError">
+          <svg class="input-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2.5 5.83333L10 10.8333L17.5 5.83333M3.33333 15H16.6667C17.5871 15 18.3333 14.2538 18.3333 13.3333V6.66667C18.3333 5.74619 17.5871 5 16.6667 5H3.33333C2.41286 5 1.66667 5.74619 1.66667 6.66667V13.3333C1.66667 14.2538 2.41286 15 3.33333 15Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <input 
+            type="email" 
+            id="email" 
+            name="email"
+            [(ngModel)]="email"
+            (blur)="onEmailBlur()"
+            placeholder="nom@exemple.com"
+            [class.error]="emailError"
+            required
+            autocomplete="email"
+          />
+        </div>
+        <span class="error-message" *ngIf="emailError">{{ emailError }}</span>
+      </div>
+
+      <!-- Champ Mot de passe -->
+      <div class="form-group">
+        <label for="password">Mot de passe</label>
+        <div class="input-wrapper" [class.error]="passwordError">
+          <svg class="input-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 8.33333V6.66667C5 4.36548 6.86548 2.5 9.16667 2.5H10.8333C13.1345 2.5 15 4.36548 15 6.66667V8.33333M5.83333 17.5H14.1667C15.0871 17.5 15.8333 16.7538 15.8333 15.8333V10C15.8333 9.07953 15.0871 8.33333 14.1667 8.33333H5.83333C4.91286 8.33333 4.16667 9.07953 4.16667 10V15.8333C4.16667 16.7538 4.91286 17.5 5.83333 17.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <input 
+            [type]="showPassword ? 'text' : 'password'" 
+            id="password" 
+            name="password"
+            [(ngModel)]="password"
+            (blur)="onPasswordBlur()"
+            placeholder="••••••••"
+            [class.error]="passwordError"
+            required
+            autocomplete="current-password"
+          />
+          <button 
+            type="button" 
+            class="toggle-password"
+            (click)="togglePasswordVisibility()"
+            [attr.aria-label]="showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'"
+          >
+            <svg *ngIf="!showPassword" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2.5 10C2.5 10 5 4.16667 10 4.16667C15 4.16667 17.5 10 17.5 10C17.5 10 15 15.8333 10 15.8333C5 15.8333 2.5 10 2.5 10Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M10 12.5C11.3807 12.5 12.5 11.3807 12.5 10C12.5 8.61929 11.3807 7.5 10 7.5C8.61929 7.5 7.5 8.61929 7.5 10C7.5 11.3807 8.61929 12.5 10 12.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <svg *ngIf="showPassword" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M14.95 14.95C13.5255 16.0358 11.7909 16.6374 10 16.6667C5 16.6667 2.5 10.8333 2.5 10.8333C3.53556 8.88538 4.99779 7.17888 6.76667 5.83333M8.25 4.53333C8.82373 4.39907 9.41093 4.33195 10 4.33333C15 4.33333 17.5 10.1667 17.5 10.1667C17.0122 11.0689 16.4277 11.9192 15.7583 12.7M11.7667 11.7667C11.5378 12.0123 11.2617 12.2093 10.9552 12.3459C10.6487 12.4826 10.3181 12.5563 9.98251 12.5627C9.64694 12.5692 9.31382 12.5082 9.00214 12.3834C8.69047 12.2585 8.40687 12.0723 8.16916 11.8346C7.93145 11.5969 7.74525 11.3133 7.62039 11.0016C7.49553 10.6899 7.43451 10.3568 7.44098 10.0213C7.44745 9.68569 7.52128 9.35507 7.65794 9.04859C7.79459 8.7421 7.99155 8.46598 8.23717 8.23708M2.5 2.5L17.5 17.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+        <span class="error-message" *ngIf="passwordError">{{ passwordError }}</span>
+      </div>
+
+      <!-- Options -->
+      <div class="form-options">
+        <label class="checkbox-label">
+          <input 
+            type="checkbox" 
+            name="rememberMe"
+            [(ngModel)]="rememberMe"
+          />
+          <span class="checkbox-custom"></span>
+          <span class="checkbox-text">Se souvenir de moi</span>
+        </label>
+        <a routerLink="/forgot-password" class="forgot-password">Mot de passe oublié ?</a>
+      </div>
+
+      <!-- Bouton de connexion -->
+      <button 
+        type="submit" 
+        class="btn-primary"
+        [disabled]="isLoading"
+      >
+        <span *ngIf="!isLoading">Se connecter</span>
+        <span *ngIf="isLoading" class="loading-spinner"></span>
+      </button>
+    </form>
+
+    <!-- Séparateur -->
+    <div class="divider">
+      <span>ou continuer avec</span>
+    </div>
+
+    <!-- Connexion sociale -->
+    <div class="social-login">
+      <button type="button" class="btn-social" (click)="loginWithGoogle()">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18.1711 8.36788H17.5001V8.33325H10.0001V11.6666H14.7096C14.0226 13.6069 12.1761 14.9999 10.0001 14.9999C7.23909 14.9999 5.00009 12.7609 5.00009 9.99992C5.00009 7.23892 7.23909 4.99992 10.0001 4.99992C11.2746 4.99992 12.4341 5.48092 13.3171 6.26658L15.6736 3.91008C14.1856 2.52225 12.1951 1.66658 10.0001 1.66658C5.39809 1.66658 1.66676 5.39792 1.66676 9.99992C1.66676 14.6019 5.39809 18.3333 10.0001 18.3333C14.6021 18.3333 18.3334 14.6019 18.3334 9.99992C18.3334 9.44125 18.2791 8.89558 18.1711 8.36788Z" fill="#FFC107"/>
+          <path d="M2.62793 6.12125L5.36543 8.12925C6.10643 6.29525 7.90043 4.99992 10.0004 4.99992C11.2749 4.99992 12.4344 5.48092 13.3174 6.26658L15.6739 3.91008C14.1859 2.52225 12.1954 1.66658 10.0004 1.66658C6.79893 1.66658 4.02393 3.47392 2.62793 6.12125Z" fill="#FF3D00"/>
+          <path d="M10.0001 18.3333C12.1527 18.3333 14.1081 17.5096 15.5876 16.17L13.0084 13.9875C12.1432 14.6452 11.0863 15.0008 10.0001 14.9999C7.83255 14.9999 5.99205 13.6179 5.29855 11.6891L2.58105 13.7829C3.96005 16.4816 6.76105 18.3333 10.0001 18.3333Z" fill="#4CAF50"/>
+          <path d="M18.171 8.36788H17.5V8.33325H10V11.6666H14.7095C14.3783 12.5901 13.7684 13.3972 12.9685 13.9879C12.9685 13.9879 12.969 13.9874 12.9695 13.9874L15.5488 16.1699C15.3655 16.3366 18.3333 14.1666 18.3333 9.99992C18.3333 9.44125 18.279 8.89558 18.171 8.36788Z" fill="#1976D2"/>
+        </svg>
+        <span>Google</span>
+      </button>
+      <button type="button" class="btn-social" (click)="loginWithGithub()">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M10 0C4.475 0 0 4.475 0 10C0 14.425 2.8625 18.1625 6.8375 19.4875C7.3375 19.575 7.525 19.275 7.525 19.0125C7.525 18.775 7.5125 17.9875 7.5125 17.15C5 17.6125 4.35 16.5375 4.15 15.975C4.0375 15.6875 3.55 14.8 3.125 14.5625C2.775 14.375 2.275 13.9125 3.1125 13.9C3.9 13.8875 4.4625 14.625 4.65 14.925C5.55 16.4375 6.9875 16.0125 7.5625 15.75C7.65 15.1 7.9125 14.6625 8.2 14.4125C5.975 14.1625 3.65 13.3 3.65 9.475C3.65 8.3875 4.0375 7.4875 4.675 6.7875C4.575 6.5375 4.225 5.5125 4.775 4.1375C4.775 4.1375 5.6125 3.875 7.525 5.1625C8.325 4.9375 9.175 4.825 10.025 4.825C10.875 4.825 11.725 4.9375 12.525 5.1625C14.4375 3.8625 15.275 4.1375 15.275 4.1375C15.825 5.5125 15.475 6.5375 15.375 6.7875C16.0125 7.4875 16.4 8.375 16.4 9.475C16.4 13.3125 14.0625 14.1625 11.8375 14.4125C12.2 14.725 12.5125 15.325 12.5125 16.2625C12.5125 17.6 12.5 18.675 12.5 19.0125C12.5 19.275 12.6875 19.5875 13.1875 19.4875C15.1726 18.8173 16.8976 17.5414 18.1197 15.8395C19.3418 14.1375 19.9994 12.0952 20 10C20 4.475 15.525 0 10 0Z" fill="currentColor"/>
+        </svg>
+        <span>GitHub</span>
+      </button>
+    </div>
+
+    <!-- Inscription -->
+    <div class="signup-link">
+      <p>Vous n'avez pas de compte ? <a routerLink="/register">S'inscrire</a></p>
+    </div>
+  </div>
+</div>
